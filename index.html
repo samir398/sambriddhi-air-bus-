@@ -939,7 +939,7 @@ function buildSummary(tid,refId){
     rowH(t('lPassenger'),name)+rowH(t('lPhone'),phone)+(email?rowH(t('lEmail'),email):'')+
     (appliedCoupon?rowH(t('lCoupon'),esc(appliedCoupon.code)+' ('+t('off',{p:appliedCoupon.percent})+')'):'')+
     rowH(t('lTotal'),rs+' '+(selSeats.length*currentPrice).toLocaleString(),' tl')+
-    `<div class="tk-qr"><div class="qr-ttl">${esc(t('payQR'))}</div><img class="qr-img" src="esewa_qr.jpg" alt="Payment QR"><div class="qr-acc">Samir Ghimire — Acc: 55510731797</div></div>`;
+    `<div class="tk-qr"><div class="qr-ttl">${esc(t('payQR'))}</div><img class="qr-img" src="payment qr" alt="Payment QR"><div class="qr-acc">Samir Ghimire — Acc: 55510731797</div></div>`;
   if(refId){
     const short='#'+refId.replace('BK','');
     if(tid==='sum-rows'){
@@ -1024,7 +1024,7 @@ async function sendEmailJS(params){
 // If sharing files is not supported (e.g. desktop), we fall back to the normal WhatsApp text link.
 async function shareQR(){
   try{
-    const blob = await (await fetch('esewa_qr.jpg')).blob();
+    const blob = await (await fetch('payment qr')).blob();
     const file = new File([blob],'payment-qr.jpg',{type:blob.type||'image/jpeg'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       await navigator.share({files:[file], text: window.__waMsg || ''});
@@ -1071,7 +1071,7 @@ async function confirmBooking(){
   document.getElementById('success-view').style.display='block';
   if(saveOk) confetti();
 
-  const qrUrl = new URL('esewa_qr.jpg',location.href).href;
+  const qrUrl = new URL('payment qr',location.href).href;
   const waMsg=`🚌 *New Booking — Sambriddhi Air Bus*\n\nRef: ${refId}\nBus No: ${busNo()}\nPassenger: ${name}\nPhone: ${phone}\nRoute: ${routeStr}\nDate: ${fd}\nSeats: ${seats}\n${appliedCoupon?'Coupon: '+appliedCoupon.code+' ('+appliedCoupon.percent+'% off)\n':''}Total: ${total}\nStatus: Pending Payment\n\nPayment QR: ${qrUrl}\n\nPlease confirm this booking.`;
   window.__waMsg = waMsg;
   document.getElementById('wa-btn').href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
