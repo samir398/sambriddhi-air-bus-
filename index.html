@@ -105,7 +105,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .bus-shell{background:rgba(0,0,0,0.4);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem;}
 .bus-nose{text-align:center;font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--marigold);border-bottom:2px dashed var(--line);padding-bottom:8px;margin-bottom:10px;text-transform:uppercase;animation:glowText 2s ease-in-out infinite;}
 @keyframes glowText{0%,100%{opacity:.7}50%{opacity:1}}
-.bus-body{display:flex;gap:0;max-width:130px;margin:0 auto;}
+.bus-seg{display:flex;gap:0;max-width:130px;margin:0 auto;}
 .col-left{display:flex;flex-direction:column;gap:5px;width:76px;}
 .col-aisle{width:20px;display:flex;align-items:center;justify-content:center;}
 .col-right{display:flex;flex-direction:column;gap:5px;width:34px;}
@@ -121,8 +121,9 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .seat-pair{display:flex;gap:5px;}
 .seat-pair .seat{flex:1;}
 .bus-tail{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px;}
-.sleeper-row{display:flex;gap:8px;max-width:280px;margin:0 auto;}
-.sleeper-row .seat{flex:1;height:52px;border-radius:8px;font-size:9px;flex-direction:column;gap:2px;}
+.sleeper-row,.mid-sleepers{display:flex;gap:8px;max-width:130px;margin:0 auto;}
+.mid-sleepers{margin:10px auto;padding:10px 0;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);}
+.sleeper-row .seat,.mid-sleepers .seat{flex:1;height:52px;border-radius:8px;font-size:9px;flex-direction:column;gap:2px;display:flex;}
 .sleeper-icon{font-size:14px;line-height:1;}
 .type-tag{font-size:7.5px;color:var(--marigold);font-family:'Rajdhani',sans-serif;letter-spacing:1px;}
 .seat.selected .type-tag{color:var(--ink);opacity:0.7;}
@@ -157,32 +158,51 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .btn-ghost:hover{border-color:rgba(52,217,138,0.6);color:var(--paper);}
 .btn-wa{width:100%;padding:13px;border:none;border-radius:10px;font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;background:#25d366;color:#0c2515;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;}
 .btn-wa:hover{background:#3ee27f;}
-.btn:active,.search-btn:active,.day:active,.rc:active{transform:scale(.96);}
+.btn:active,.search-cta:active,.day:active,.rc:active{transform:scale(.96);}
 .err{color:#ff8a96;font-size:12px;margin-bottom:8px;font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:600;}
 
-.ticket{position:relative;background:var(--paper);border-radius:12px;color:var(--ink);margin-bottom:1rem;overflow:visible;animation:ticketIn .7s cubic-bezier(.2,.8,.2,1) both;}
+/* ═══ NEW TICKET (boarding pass) ═══ */
+.ticket2-wrap{position:relative;text-align:left;margin-bottom:1rem;}
+.ticket2{background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.85);animation:ticketIn .7s cubic-bezier(.2,.8,.2,1) both;}
 @keyframes ticketIn{from{opacity:0;transform:perspective(600px) rotateX(-25deg) translateY(20px)}to{opacity:1;transform:none}}
-.ticket-head{background:var(--ink);color:var(--paper);padding:10px 16px;font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--marigold);}
-.ticket-head span:last-child{color:var(--marigold);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0;}
-.ticket-body{padding:4px 16px 2px;}
-.summary-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(4,23,13,0.2);font-size:13px;}
-.summary-row:last-child{border-bottom:none;}
-.summary-row span:first-child{color:rgba(4,23,13,0.55);font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;font-size:11px;white-space:nowrap;}
-.summary-row span:last-child{color:var(--ink);font-weight:600;font-family:'Space Mono','Noto Sans Devanagari',monospace;font-size:12.5px;text-align:right;}
-.summary-row.tl span:last-child{color:var(--pine-dim);font-size:19px;font-weight:700;}
-.barcode{display:flex;align-items:flex-end;gap:2px;height:34px;padding:10px 16px 4px;}
+.tk-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,#0b2a1b,#0f4a2b 55%,#5a0f35);color:#fff;border-bottom:3px solid #ff5fa2;}
+.tk-brand{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;line-height:1;}
+.tk-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9af5c6;font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;margin-top:3px;}
+.tk-ref{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:#ffd3e5;}
+.tk-route{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 16px 6px;}
+.tk-city label,.tk-c label,.tk-pay label{display:block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(4,23,13,.5);font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:700;margin-bottom:2px;}
+.tk-city b{font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-size:26px;line-height:1.05;color:var(--pine-dim);}
+.tk-city.r{text-align:right;}
+.tk-bus{flex:1;text-align:center;position:relative;font-size:22px;}
+.tk-bus::before{content:'';position:absolute;left:4px;right:4px;top:50%;border-top:2px dashed rgba(4,23,13,.3);}
+.tk-bus span{position:relative;background:var(--paper);padding:0 6px;}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:10px 16px 14px;}
+.tk-c b{display:block;font-size:13px;font-weight:700;word-break:break-word;font-family:'Space Mono','Noto Sans Devanagari',monospace;}
+.tk-c.wide{grid-column:1/-1;}
+.tk-c.big b{font-size:17px;color:var(--pine-dim);}
+.tk-c.bus{background:rgba(31,157,99,.12);border:1px dashed rgba(20,114,74,.55);border-radius:8px;padding:7px 10px;}
+.tk-c.bus b{font-size:15px;letter-spacing:1px;color:var(--pine-dim);}
+.tk-cut{position:relative;border-top:2px dashed rgba(4,23,13,.25);margin:0 14px;}
+.tk-cut i{position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#0a2016;}
+.tk-cut i:first-child{left:-23px;}
+.tk-cut i:last-child{right:-23px;}
+.tk-stub{display:flex;gap:14px;padding:14px 16px 6px;align-items:center;}
+.tk-qr{flex:0 0 120px;text-align:center;}
+.tk-qr img{width:120px;height:120px;object-fit:contain;background:#fff;border:2px solid rgba(4,23,13,.2);border-radius:8px;padding:3px;display:block;}
+.tk-qr small{display:block;font-size:9px;margin-top:4px;color:rgba(4,23,13,.6);font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:700;letter-spacing:.5px;line-height:1.3;}
+.tk-pay{flex:1;min-width:0;}
+.tk-total{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--pine-dim);}
+.tk-total s{font-size:11px;color:rgba(4,23,13,.4);margin-right:6px;font-weight:400;}
+.tk-coupon{font-size:11px;color:var(--pine-dim);font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:700;margin-top:2px;}
+.tk-status{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:20px;background:rgba(226,58,78,.12);border:1px solid rgba(226,58,78,.5);color:var(--rust-dim);font-size:11px;font-weight:700;font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;}
+.tk-acc{margin-top:8px;font-size:10.5px;color:rgba(4,23,13,.6);font-family:'Space Mono',monospace;line-height:1.45;}
+.barcode{display:flex;align-items:flex-end;gap:2px;height:34px;padding:6px 16px 4px;}
 .barcode span{display:block;background:var(--ink);width:2px;transform-origin:bottom;animation:barGrow .5s ease backwards;}
 @keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.ticket-foot{padding:6px 16px 14px;text-align:center;}
-.ticket-foot .ref{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:rgba(4,23,13,0.55);}
-
-.qr-wrap{background:var(--paper);border-radius:0 0 12px 12px;padding:1rem;text-align:center;color:var(--ink);}
-.qr-ttl{font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pine-dim);margin-bottom:8px;}
-.qr-img{width:126px;height:126px;border-radius:8px;border:2px solid rgba(4,23,13,0.2);}
-.qr-acc{font-size:10.5px;color:rgba(4,23,13,0.55);margin-top:6px;font-family:'Space Mono',monospace;}
+.tk-foot{text-align:center;padding:2px 16px 14px;font-size:11px;letter-spacing:2px;color:rgba(4,23,13,.55);font-family:'Space Mono',monospace;}
 
 .success-wrap{text-align:center;padding:0.5rem 0;position:relative;}
-.stamp{position:absolute;top:6px;right:6px;border:3px double var(--rust);color:var(--rust);font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;padding:6px 10px;border-radius:8px;opacity:0.85;text-transform:uppercase;z-index:4;background:rgba(226,58,78,0.05);animation:stampIn .5s cubic-bezier(.34,1.56,.64,1) both;}
+.stamp{position:absolute;top:70px;right:10px;border:3px double var(--rust);color:var(--rust);font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;padding:6px 10px;border-radius:8px;opacity:0.85;text-transform:uppercase;z-index:4;background:rgba(255,255,255,0.85);animation:stampIn .5s cubic-bezier(.34,1.56,.64,1) both;}
 @keyframes stampIn{from{opacity:0;transform:rotate(-9deg) scale(3)}to{opacity:.85;transform:rotate(-9deg) scale(1)}}
 .success-icon{width:60px;height:60px;background:rgba(31,157,99,0.25);border:2px solid var(--marigold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:26px;color:#9af5c6;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;}
 @keyframes popIn{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
@@ -201,9 +221,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .date-val{display:flex;align-items:center;gap:10px;color:rgba(238,251,243,0.7);}
 .date-val span{font-size:22px;font-weight:700;color:var(--paper);}
 #travel-date{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:0;pointer-events:none;}
-.search-btn{width:64px;height:64px;border:none;border-radius:16px;background:linear-gradient(135deg,#3ee08a,#1fa866);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(52,217,138,0.6);transition:all .2s;animation:pulse 2.2s ease-in-out 1.2s infinite;}
-.search-btn:hover{background:linear-gradient(135deg,#6af0ab,#2fd67f);transform:translateY(-2px) rotate(-6deg);}
-@keyframes pulse{0%,100%{box-shadow:0 8px 20px -6px rgba(52,217,138,0.5)}50%{box-shadow:0 8px 28px 2px rgba(52,217,138,0.8)}}
 .day-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 .day-strip::-webkit-scrollbar{display:none;}
 .day{flex:0 0 62px;text-align:center;padding:10px 4px;border-radius:12px;background:rgba(238,251,243,0.06);border:1px solid var(--line);cursor:pointer;color:rgba(238,251,243,0.6);transition:all .3s cubic-bezier(.34,1.56,.64,1);}
@@ -239,8 +256,8 @@ body{background:radial-gradient(circle at 15% 10%,#0f4a2b 0,transparent 45%),rad
 
 /* gradient accents everywhere */
 .brand-name{background:linear-gradient(90deg,#34d98a,#ff8abf,#e23a4e,#34d98a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.lang-btn.on,.step.active,.btn-green,.search-btn,.day.sel,.seat.selected{background:var(--grad2);color:#fff;border-color:#ff5fa2;}
-.btn-green:hover,.search-btn:hover{background:linear-gradient(135deg,#6af0ab,#ff8abf 55%,#f0586b);}
+.lang-btn.on,.step.active,.btn-green,.day.sel,.seat.selected{background:var(--grad2);color:#fff;border-color:#ff5fa2;}
+.btn-green:hover{background:linear-gradient(135deg,#6af0ab,#ff8abf 55%,#f0586b);}
 .btn-green:disabled{background:#4a1f35;color:rgba(255,255,255,.4);}
 .day.sel .dd,.day.sel .dm,.seat.selected .type-tag{color:#fff;}
 .step.done{background:rgba(255,95,162,.22);border-color:rgba(255,95,162,.6);color:#ffc2dc;}
@@ -253,8 +270,6 @@ body{background:radial-gradient(circle at 15% 10%,#0f4a2b 0,transparent 45%),rad
 .price-pill{background:linear-gradient(90deg,rgba(31,157,99,.4),rgba(255,95,162,.35));border-color:rgba(255,95,162,.6);color:#ffd3e5;}
 .total-row{background:linear-gradient(90deg,rgba(31,157,99,.25),rgba(255,95,162,.22),rgba(226,58,78,.2));border-color:rgba(255,95,162,.5);}
 .total-row span:last-child{color:#ffd3e5;}
-.ticket-head{border-bottom:3px solid #ff5fa2;}
-.ticket-head span:last-child{color:#34d98a;}
 .datebar,.bus-shell{border-color:rgba(255,95,162,.25);}
 input:focus{border-color:#ff5fa2;}
 .btn-coupon{border-color:#ff5fa2;color:#ff8abf;}
@@ -262,6 +277,12 @@ input:focus{border-color:#ff5fa2;}
 .spinner{border-top-color:#ff5fa2;}
 .day .dm{color:#ff8abf;}
 html[lang="ne"] .day .dm{font-size:10px;}
+
+/* ═══ SEARCH BUTTON (big, solid, easy to see) ═══ */
+.search-cta{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:16px 18px;border:2px solid #ffffff;border-radius:14px;background:linear-gradient(135deg,#46f09a,#1fbf70);color:#04170d;font-family:'Rajdhani','Noto Sans Devanagari',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 4px rgba(52,217,138,.25),0 12px 26px -8px rgba(52,217,138,.9);animation:ctaPulse 2s ease-in-out infinite;transition:transform .2s;}
+.search-cta:hover{transform:translateY(-2px);background:linear-gradient(135deg,#7bf7b8,#34d98a);}
+.search-cta svg{flex-shrink:0;}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 4px rgba(52,217,138,.25),0 12px 26px -8px rgba(52,217,138,.9)}50%{box-shadow:0 0 0 9px rgba(52,217,138,.08),0 14px 34px -4px rgba(52,217,138,1)}}
 
 /* ═══ MOVING ROAD (vertical, covers whole page, bus driving up) ═══ */
 .road{position:absolute;inset:0;overflow:hidden;opacity:.6;}
@@ -275,7 +296,7 @@ html[lang="ne"] .day .dm{font-size:10px;}
 /* ═══ PERFORMANCE ═══ */
 .app{contain:paint;}
 .calm .bg-layer,.calm .wave,.calm .glowline,.calm .busrun,.calm .price-pill,.calm .logo-badge,.calm .logo-dot,.calm .bus-nose{animation-play-state:paused;}
-.calm .btn-green::after,.calm .search-btn{animation:none;}
+.calm .btn-green::after,.calm .search-cta{animation:none;}
 @media (max-width:600px){
   .wave.w2,.wave.w3{display:none;}
   .btn-green::after{display:none;}
@@ -331,11 +352,12 @@ html[lang="ne"] .day .dm{font-size:10px;}
             </div>
             <input type="date" id="travel-date" onchange="onNativeDate(this.value)">
           </div>
-          <button type="button" class="search-btn" onclick="goStep(2)" aria-label="Search seats">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          </button>
         </div>
         <div class="day-strip" id="day-strip"></div>
+        <button type="button" class="search-cta" onclick="goStep(2)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span data-i18n="searchSeats"></span>
+        </button>
       </div>
       <div id="p1e" class="err" style="display:none;margin-top:8px;" data-i18n="errDate"></div>
     </div>
@@ -344,7 +366,7 @@ html[lang="ne"] .day .dm{font-size:10px;}
     <div class="panel" id="p2">
       <div class="bus-shell">
         <div class="bus-nose" data-i18n="front"></div>
-        <div class="bus-body" id="bus-body"></div>
+        <div id="bus-body"></div>
         <div class="bus-tail">
           <div style="text-align:center;font-size:10px;color:rgba(238,251,243,0.4);letter-spacing:2px;margin-bottom:6px;text-transform:uppercase;" data-i18n="sleeperTitle"></div>
           <div class="sleeper-row" id="sleeper-row"></div>
@@ -390,16 +412,7 @@ html[lang="ne"] .day .dm{font-size:10px;}
     <div class="panel" id="p4">
       <div id="review-view">
         <div class="sec-label" data-i18n="summary"></div>
-        <div class="ticket">
-          <div class="ticket-head"><span data-i18n="boarding"></span><span id="sum-ref">— — —</span></div>
-          <div class="ticket-body" id="sum-rows"></div>
-          <div class="barcode" id="sum-barcode"></div>
-        </div>
-        <div class="qr-wrap" style="border-radius:12px;margin-bottom:1rem;">
-          <div class="qr-ttl" data-i18n="payQR"></div>
-          <img class="qr-img" src="esewa_qr.jpg" alt="Payment QR" onerror="this.alt='QR not found'">
-          <div class="qr-acc">Samir Ghimire — Acc: 55510731797</div>
-        </div>
+        <div class="ticket2-wrap"><div class="ticket2" id="tk-review"></div></div>
         <button class="btn btn-green" id="confirm-btn" onclick="confirmBooking()" data-i18n="confirm"></button>
         <button class="btn btn-ghost" onclick="goStep(3)" data-i18n="back"></button>
       </div>
@@ -413,17 +426,9 @@ html[lang="ne"] .day .dm{font-size:10px;}
             <div class="notif-row" id="n-email"><div class="ndot"></div><span id="n-email-txt"></span></div>
             <div class="diag" id="n-diag" style="display:none;"></div>
           </div>
-          <div class="ticket" style="text-align:left;">
+          <div class="ticket2-wrap">
             <div class="stamp" id="stamp" style="display:none;" data-i18n="stamp"></div>
-            <div class="ticket-head"><span data-i18n="boarding"></span><span id="suc-ref">— — —</span></div>
-            <div class="ticket-body" id="success-rows"></div>
-            <div class="barcode" id="suc-barcode"></div>
-            <div class="ticket-foot"><div class="ref" id="suc-ref2"></div></div>
-          </div>
-          <div class="qr-wrap" style="border-radius:12px;margin:0 0 1rem;">
-            <div class="qr-ttl" data-i18n="scanPay"></div>
-            <img class="qr-img" src="esewa_qr.jpg" alt="Payment QR">
-            <div class="qr-acc">Samir Ghimire — Acc: 55510731797</div>
+            <div class="ticket2" id="tk-success"></div>
           </div>
           <a id="wa-btn" href="#" target="_blank" class="btn-wa">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#0c2515"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -449,7 +454,7 @@ const I18N = {
     c_Dharan:'Dharan', c_Pokhara:'Pokhara', c_Itahari:'Itahari',
     st1:'1 Route', st2:'2 Seats', st3:'3 Details', st4:'4 Confirm',
     chooseRoute:'Choose your route', daily430:'Daily 4:30 PM', daily500:'Daily 5:00 PM', price25:'Rs. 2,500',
-    date:'Date', errDate:'Please select a travel date.',
+    date:'Date', errDate:'Please select a travel date.', searchSeats:'Search Seats',
     busLocked:'Sorry, this bus is not available on the selected date.',
     front:'▲ Driver / Front', sleeperTitle:'Sleeper Berths', aisle:'AISLE', sleeper:'SLEEPER',
     lFree:'Free', lSel:'Selected', lBooked:'Booked', lRes:'Reserved',
@@ -469,6 +474,7 @@ const I18N = {
     sendingEmail:'Sending email notification…', emailOk:'✓ Email sent to operator', emailFail:'⚠ Email failed — use WhatsApp below',
     notifyWa:'Notify via WhatsApp', another:'Book Another Ticket',
     lPassenger:'Passenger', lPhone:'Phone', lEmail:'Email', lRoute:'Route', lDate:'Date', lSeats:'Seats', lCoupon:'Coupon', lTotal:'Total',
+    lFrom:'From', lTo:'To', lTime:'Departure', lBus:'Bus No.', pendingPay:'Payment pending',
     off:'{p}% off', seatTaken:'One of these seats was just booked by someone else. Please pick again.',
     checkSeats:'Checking seat availability…', wait:'Please wait', savingBooking:'Saving your booking…', moment:'Just a moment',
     pageTitle:'Sambriddhi Air Bus — Book Your Ticket'
@@ -478,7 +484,7 @@ const I18N = {
     c_Dharan:'धरान', c_Pokhara:'पोखरा', c_Itahari:'इटहरी',
     st1:'1 मार्ग', st2:'2 सिट', st3:'3 विवरण', st4:'4 पुष्टि',
     chooseRoute:'आफ्नो मार्ग छान्नुहोस्', daily430:'दैनिक साँझ 4:30', daily500:'दैनिक साँझ 5:00', price25:'रु. 2,500',
-    date:'मिति', errDate:'कृपया यात्रा मिति छान्नुहोस्।',
+    date:'मिति', errDate:'कृपया यात्रा मिति छान्नुहोस्।', searchSeats:'सिट खोज्नुहोस्',
     busLocked:'क्षमा गर्नुहोस्, यो मितिमा यो बस उपलब्ध छैन।',
     front:'▲ चालक / अगाडि', sleeperTitle:'स्लिपर बर्थ', aisle:'बाटो', sleeper:'स्लिपर',
     lFree:'खाली', lSel:'छानिएको', lBooked:'बुक भइसकेको', lRes:'रिजर्भ',
@@ -498,6 +504,7 @@ const I18N = {
     sendingEmail:'इमेल पठाउँदै…', emailOk:'✓ सञ्चालकलाई इमेल पठाइयो', emailFail:'⚠ इमेल पठाउन सकिएन — तल ह्वाट्सएप प्रयोग गर्नुहोस्',
     notifyWa:'ह्वाट्सएपमा जानकारी दिनुहोस्', another:'अर्को टिकट बुक गर्नुहोस्',
     lPassenger:'यात्रु', lPhone:'फोन', lEmail:'इमेल', lRoute:'मार्ग', lDate:'मिति', lSeats:'सिट', lCoupon:'कुपन', lTotal:'जम्मा',
+    lFrom:'बाट', lTo:'सम्म', lTime:'प्रस्थान', lBus:'बस नं.', pendingPay:'भुक्तानी बाँकी',
     off:'{p}% छुट', seatTaken:'यी मध्ये एउटा सिट अहिले नै अरूले बुक गरिसके। कृपया फेरि छान्नुहोस्।',
     checkSeats:'सिट उपलब्धता जाँच गर्दै…', wait:'कृपया पर्खनुहोस्', savingBooking:'तपाईंको बुकिङ सुरक्षित गर्दै…', moment:'एक छिन',
     pageTitle:'सम्बृद्धि एयर बस — टिकट बुक गर्नुहोस्'
@@ -552,6 +559,12 @@ const EJS_SERVICES = ['service_aznnwaj'];
 const EJS_TEMPLATE = 'template_iggvv2i';
 const WA_NUMBER    = '9779763255296';
 const FIXED_BIN_ID = '69e5c3f436566621a8d01951';
+const BUS_NOS      = ['1988','0269','2384'];   // shown on the ticket
+const QR_SRC       = 'esewa_qr.jpg';           // payment QR shown on the ticket
+
+// Routes that use the same physical bus (share seats + locks)
+const LINKED_GROUPS = [['Dharan → Pokhara','Itahari → Pokhara']];
+function linkedRoutes(r){ return LINKED_GROUPS.find(g=>g.includes(r)) || [r]; }
 
 let route          = { from:'Dharan', to:'Pokhara' };
 let selSeats       = [];
@@ -681,7 +694,7 @@ function applyLang(){
   renderCouponMsg();
   const cBtn=document.getElementById('coupon-btn');
   if(cBtn.disabled && appliedCoupon) cBtn.textContent=t('applied');
-  if(curRef && document.getElementById('p4').classList.contains('active') && document.getElementById('review-view').style.display!=='none') buildSummary('sum-rows',curRef);
+  if(curRef && document.getElementById('p4').classList.contains('active') && document.getElementById('review-view').style.display!=='none') buildTicket('tk-review',curRef);
   if(run) renderSuccess();
 }
 function setLang(l){
@@ -763,8 +776,10 @@ async function fetchBookings(){
 
 // ── Bus locks (set in the admin panel) ───────────
 // A lock matches one route on one date, or route 'ALL' on that date.
+// Linked routes (same physical bus) share the lock.
 function findLock(routeStr, date, list){
-  return (list||allLocks).find(l => l.date===date && (l.route===routeStr || l.route==='ALL'));
+  const rs=linkedRoutes(routeStr);
+  return (list||allLocks).find(l => l.date===date && (l.route==='ALL' || rs.includes(l.route)));
 }
 
 async function saveNewBooking(booking){
@@ -776,7 +791,8 @@ async function saveNewBooking(booking){
   const coupons=rec.coupons||[];
   const locks=rec.locks||[];     // keep the locks, otherwise saving would erase them
   if(findLock(booking.route, booking.date, locks)) throw new Error('BUS_LOCKED');
-  const taken=bookings.some(b=>b.route===booking.route && b.date===booking.date && b.status!=='Cancelled' && seatsOf(b).some(s=>booking.seats.includes(s)));
+  const rs=linkedRoutes(booking.route);
+  const taken=bookings.some(b=>rs.includes(b.route) && b.date===booking.date && b.status!=='Cancelled' && seatsOf(b).some(s=>booking.seats.includes(s)));
   if(taken) throw new Error('SEAT_TAKEN');
   bookings.push(booking);
   const p=await fetch(`https://api.jsonbin.io/v3/b/${id}`,{
@@ -790,7 +806,7 @@ async function saveNewBooking(booking){
 // ── Seat helpers ─────────────────────────────────
 // ── Seat names ───────────────────────────────────
 // Left side (pairs): J1 J2 | B-KAA B-KHA | B1..B18      Right side: SP1 SP2 | A1..A9
-// Sleepers: BS1 BS2 AS1 AS2
+// Sleepers: AS1 AS2 (middle of the bus)  ·  BS1 BS2 (back of the bus)
 const LEFT_SEATS  = ['J1','J2','B-KAA','B-KHA', ...Array.from({length:18},(_,i)=>'B'+(i+1))];
 const RIGHT_SEATS = ['SP1','SP2', ...Array.from({length:9},(_,i)=>'A'+(i+1))];
 const SEAT_ORDER  = [...LEFT_SEATS, ...RIGHT_SEATS, 'BS1','BS2','AS1','AS2'];
@@ -810,8 +826,9 @@ function legacySeat(s){
 const seatsOf = b => (b.seats||[]).map(x => b.seatVer===2 ? String(x) : legacySeat(x));
 function getOccupiedSeats(routeStr, date){
   const booked=new Set(), adminBlocked=new Set();
+  const rs=linkedRoutes(routeStr);
   allBookings.forEach(b=>{
-    if(b.route===routeStr && b.date===date && b.status!=='Cancelled'){
+    if(rs.includes(b.route) && b.date===date && b.status!=='Cancelled'){
       seatsOf(b).forEach(s=>{
         if(b.isAdminBlock) adminBlocked.add(s); else booked.add(s);
       });
@@ -829,32 +846,42 @@ async function buildBus(){
   busReady=true;
   renderBus();
 }
+function mkSleeper(id,booked,adminBlocked){
+  const el=document.createElement('div');
+  const isB=booked.has(id),isA=adminBlocked.has(id),isS=selSeats.includes(id);
+  el.className='seat'+(isB?' booked':isA?' admin-blocked':isS?' selected':'');
+  el.innerHTML=`<span class="sleeper-icon">&#128716;</span><span>${id}</span><span class="type-tag">${esc(t('sleeper'))}</span>`;
+  if(!isB&&!isA) el.onclick=()=>toggleSeat(el,id);
+  return el;
+}
 function renderBus(){
   const routeStr=route.from+' → '+route.to;
   const {booked,adminBlocked}=getOccupiedSeats(routeStr,tDate);
   const body=document.getElementById('bus-body'); body.innerHTML='';
-  const lCol=document.createElement('div'); lCol.className='col-left';
-  const aiCol=document.createElement('div'); aiCol.className='col-aisle';
-  const aiLbl=document.createElement('div'); aiLbl.className='aisle-label'; aiLbl.textContent=t('aisle'); aiCol.appendChild(aiLbl);
-  const rCol=document.createElement('div'); rCol.className='col-right';
-  for(let row=0;row<11;row++){
-    const la=LEFT_SEATS[row*2], lb=LEFT_SEATS[row*2+1], rc=RIGHT_SEATS[row];
-    const pair=document.createElement('div'); pair.className='seat-pair';
-    pair.appendChild(mkSeat(la,booked,adminBlocked)); pair.appendChild(mkSeat(lb,booked,adminBlocked));
-    lCol.appendChild(pair); rCol.appendChild(mkSeat(rc,booked,adminBlocked));
-  }
-  body.appendChild(lCol); body.appendChild(aiCol); body.appendChild(rCol);
+  // one block of seat rows (a..b-1): left pairs | aisle | right singles
+  const seg=(a,b)=>{
+    const s=document.createElement('div'); s.className='bus-seg';
+    const lCol=document.createElement('div'); lCol.className='col-left';
+    const aiCol=document.createElement('div'); aiCol.className='col-aisle';
+    const aiLbl=document.createElement('div'); aiLbl.className='aisle-label'; aiLbl.textContent=t('aisle'); aiCol.appendChild(aiLbl);
+    const rCol=document.createElement('div'); rCol.className='col-right';
+    for(let row=a;row<b;row++){
+      const pair=document.createElement('div'); pair.className='seat-pair';
+      pair.appendChild(mkSeat(LEFT_SEATS[row*2],booked,adminBlocked)); pair.appendChild(mkSeat(LEFT_SEATS[row*2+1],booked,adminBlocked));
+      lCol.appendChild(pair); rCol.appendChild(mkSeat(RIGHT_SEATS[row],booked,adminBlocked));
+    }
+    s.appendChild(lCol); s.appendChild(aiCol); s.appendChild(rCol);
+    return s;
+  };
+  body.appendChild(seg(0,6));
+  // 2 sleepers in the middle of the bus
+  const mid=document.createElement('div'); mid.className='mid-sleepers';
+  ['AS1','AS2'].forEach(id=>mid.appendChild(mkSleeper(id,booked,adminBlocked)));
+  body.appendChild(mid);
+  body.appendChild(seg(6,11));
+  // 2 sleepers at the back
   const slRow=document.getElementById('sleeper-row'); slRow.innerHTML='';
-  ['BS1','BS2','AS1','AS2'].forEach((id,i)=>{
-    const el=document.createElement('div');
-    const isB=booked.has(id),isA=adminBlocked.has(id),isS=selSeats.includes(id);
-    el.className='seat'+(isB?' booked':isA?' admin-blocked':isS?' selected':'');
-    el.innerHTML=`<span class="sleeper-icon">&#128716;</span><span>${id}</span><span class="type-tag">${esc(t('sleeper'))}</span>`;
-    el.style.display='flex';
-    if(i===2) el.style.marginLeft='10px';   // gap between B-side and A-side sleepers
-    if(!isB&&!isA) el.onclick=()=>toggleSeat(el,id);
-    slRow.appendChild(el);
-  });
+  ['BS1','BS2'].forEach(id=>slRow.appendChild(mkSleeper(id,booked,adminBlocked)));
   updateSelBar();
 }
 function mkSeat(id,booked,adminBlocked){
@@ -883,38 +910,57 @@ function updateSelBar(){
   }
 }
 
-function rowH(l,v,c){ return `<div class="summary-row${c||''}"><span>${l}</span><span>${v}</span></div>`; }
-function buildBarcode(el){
-  el.innerHTML='';
-  for(let i=0;i<38;i++){
-    const bar=document.createElement('span');
-    bar.style.height=(Math.random()*24+8)+'px';
-    bar.style.opacity=Math.random()>0.15?1:0.35; bar.style.animationDelay=(i*0.02)+'s';
-    el.appendChild(bar);
+// ── Ticket (boarding pass with bus numbers + QR) ──
+// Barcode bars are generated from the ref so they stay the same when the language is switched.
+function barsHTML(ref){
+  let h=0; for(const ch of String(ref||'BK')) h=(Math.imul(h,31)+ch.charCodeAt(0))>>>0;
+  let out='';
+  for(let i=0;i<44;i++){
+    h=(Math.imul(h,1103515245)+12345)>>>0;
+    const ht=8+((h>>>16)%24), w=((h>>>8)%3===0)?3:2;
+    out+=`<span style="height:${ht}px;width:${w}px;animation-delay:${(i*0.02).toFixed(2)}s"></span>`;
   }
+  return out;
 }
-function buildSummary(tid,refId){
+function tkCell(l,v,cls){ return `<div class="tk-c${cls?' '+cls:''}"><label>${esc(l)}</label><b>${v}</b></div>`; }
+function buildTicket(tid,refId){
+  const el=document.getElementById(tid); if(!el) return;
   const name=esc(document.getElementById('pax-name').value.trim());
   const phone=esc(document.getElementById('pax-phone').value.trim());
   const email=esc(document.getElementById('pax-email').value.trim());
   const rs=t('rs');
-  document.getElementById(tid).innerHTML=
-    rowH(t('lPassenger'),name)+rowH(t('lPhone'),phone)+(email?rowH(t('lEmail'),email):'')+
-    rowH(t('lRoute'),cityN(route.from)+' → '+cityN(route.to))+rowH(t('lDate'),fmtLong(tDate))+
-    rowH(t('lSeats'),sortSeats(selSeats).join(', '))+
-    (appliedCoupon?rowH(t('lCoupon'),esc(appliedCoupon.code)+' ('+t('off',{p:appliedCoupon.percent})+')'):'')+
-    rowH(t('lTotal'),rs+' '+(selSeats.length*currentPrice).toLocaleString(),' tl');
-  if(refId){
-    const short='#'+refId.replace('BK','');
-    if(tid==='sum-rows'){
-      document.getElementById('sum-ref').textContent=short;
-      if(!document.getElementById('sum-barcode').children.length) buildBarcode(document.getElementById('sum-barcode'));
-    }else{
-      document.getElementById('suc-ref').textContent=short;
-      document.getElementById('suc-ref2').textContent=refId+'  ·  '+document.getElementById('pax-phone').value.trim();
-      if(!document.getElementById('suc-barcode').children.length) buildBarcode(document.getElementById('suc-barcode'));
-    }
-  }
+  const total=selSeats.length*currentPrice, base=selSeats.length*PRICE;
+  const short=refId?'#'+refId.replace('BK',''):'— — —';
+  const depart=route.from==='Itahari'?t('daily500'):t('daily430');
+  el.innerHTML=`
+    <div class="tk-top"><div><div class="tk-brand">Sambriddhi Air</div><div class="tk-sub">${esc(t('boarding'))}</div></div><div class="tk-ref">${esc(short)}</div></div>
+    <div class="tk-route">
+      <div class="tk-city"><label>${esc(t('lFrom'))}</label><b>${esc(cityN(route.from))}</b></div>
+      <div class="tk-bus"><span>🚌</span></div>
+      <div class="tk-city r"><label>${esc(t('lTo'))}</label><b>${esc(cityN(route.to))}</b></div>
+    </div>
+    <div class="tk-grid">
+      ${tkCell(t('lDate'),esc(fmtLong(tDate)))}
+      ${tkCell(t('lTime'),esc(depart))}
+      ${tkCell(t('lPassenger'),name)}
+      ${tkCell(t('lPhone'),phone)}
+      ${email?tkCell(t('lEmail'),email,'wide'):''}
+      ${tkCell(t('lSeats'),esc(sortSeats(selSeats).join(', ')),'wide big')}
+      ${tkCell(t('lBus'),esc(BUS_NOS.join(' / ')),'wide bus')}
+    </div>
+    <div class="tk-cut"><i></i><i></i></div>
+    <div class="tk-stub">
+      <div class="tk-qr"><img src="${QR_SRC}" alt="QR"><small>${esc(t('scanPay'))}</small></div>
+      <div class="tk-pay">
+        <label>${esc(t('lTotal'))}</label>
+        <div class="tk-total">${appliedCoupon?`<s>${rs} ${base.toLocaleString()}</s>`:''}${rs} ${total.toLocaleString()}</div>
+        ${appliedCoupon?`<div class="tk-coupon">${esc(appliedCoupon.code)} · ${esc(t('off',{p:appliedCoupon.percent}))}</div>`:''}
+        <div class="tk-status">${esc(t('pendingPay'))}</div>
+        <div class="tk-acc">Samir Ghimire<br>Acc: 55510731797</div>
+      </div>
+    </div>
+    <div class="barcode">${barsHTML(refId)}</div>
+    <div class="tk-foot">${esc(refId||'')}  ·  ${phone}</div>`;
 }
 
 function selRoute(el,f,tt){ document.querySelectorAll('.rc').forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); route={from:f,to:tt}; }
@@ -939,8 +985,7 @@ async function goStep(n){
     if(!name||!phone){ document.getElementById('p3e').style.display='block'; return; }
     document.getElementById('p3e').style.display='none';
     if(!curRef) curRef='BK'+String(Date.now()).slice(-5);
-    document.getElementById('sum-barcode').innerHTML='';
-    buildSummary('sum-rows', curRef);
+    buildTicket('tk-review', curRef);
   }
   document.querySelector('.app').classList.toggle('calm',n!==1);
   [1,2,3,4].forEach(i=>{ document.getElementById('p'+i).classList.toggle('active',i===n); const s=document.getElementById('s'+i); if(s) s.className='step'+(i===n?' active':i<n?' done':''); });
@@ -952,7 +997,7 @@ function setNotifPending(id,txt){ const el=document.getElementById(id); el.class
 
 function renderSuccess(){
   if(!run) return;
-  buildSummary('success-rows', run.ref);
+  buildTicket('tk-success', run.ref);
   document.getElementById('success-sub').innerHTML =
     esc(t('thanks',{name:'\u0001',seats:'\u0002',date:fmtLong(run.date)}))
       .replace('\u0001','<strong style="color:#ff8abf">'+esc(run.name)+'</strong>')
@@ -1012,7 +1057,6 @@ async function confirmBooking(){
 
   hideLoad();
   run={ref:refId,name,seats,date:tDate,save:{ok:saveOk,err:saveErr},email:null};
-  document.getElementById('suc-barcode').innerHTML='';
   renderSuccess();
   document.getElementById('review-view').style.display='none';
   document.getElementById('success-view').style.display='block';
