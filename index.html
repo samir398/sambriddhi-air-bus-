@@ -786,10 +786,17 @@ async function fetchBookings(){
   }catch(e){ console.warn('fetchBookings failed',e); }
 }
 
+// ── Shared bus ───────────────────────────────────
+// Dharan → Pokhara and Itahari → Pokhara run on the SAME bus, so they share seats.
+// A seat booked (or blocked) on either route is taken on both.
+// Pokhara → Dharan is the opposite direction with its own bus, so it stays separate.
+const SHARED_BUS = ['Dharan → Pokhara','Itahari → Pokhara'];
+const sameBus = (a,b) => a===b || (SHARED_BUS.includes(a) && SHARED_BUS.includes(b));
+
 // ── Bus locks (set in the admin panel) ───────────
-// A lock matches one route on one date, or route 'ALL' on that date.
+// A lock matches one route on one date (applies to the whole shared bus), or route 'ALL' on that date.
 function findLock(routeStr, date, list){
-  return (list||allLocks).find(l => l.date===date && (l.route===routeStr || l.route==='ALL'));
+  return (list||allLocks).find(l => l.date===date && (l.route==='ALL' || sameBus(l.route, routeStr)));
 }
 
 async function saveNewBooking(booking){
@@ -801,7 +808,7 @@ async function saveNewBooking(booking){
   const coupons=rec.coupons||[];
   const locks=rec.locks||[];     // keep the locks, otherwise saving would erase them
   if(findLock(booking.route, booking.date, locks)) throw new Error('BUS_LOCKED');
-  const taken=bookings.some(b=>b.route===booking.route && b.date===booking.date && b.status!=='Cancelled' && seatsOf(b).some(s=>booking.seats.includes(s)));
+  const taken=bookings.some(b=>sameBus(b.route,booking.route) && b.date===booking.date && b.status!=='Cancelled' && seatsOf(b).some(s=>booking.seats.includes(s)));
   if(taken) throw new Error('SEAT_TAKEN');
   bookings.push(booking);
   const p=await fetch(`https://api.jsonbin.io/v3/b/${id}`,{
@@ -837,7 +844,7 @@ const seatsOf = b => (b.seats||[]).map(x => b.seatVer===2 ? String(x) : legacySe
 function getOccupiedSeats(routeStr, date){
   const booked=new Set(), adminBlocked=new Set();
   allBookings.forEach(b=>{
-    if(b.route===routeStr && b.date===date && b.status!=='Cancelled'){
+    if(sameBus(b.route,routeStr) && b.date===date && b.status!=='Cancelled'){
       seatsOf(b).forEach(s=>{
         if(b.isAdminBlock) adminBlocked.add(s); else booked.add(s);
       });
